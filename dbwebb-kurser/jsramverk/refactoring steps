@@ -1,0 +1,162 @@
+
+Easier to create new shell first then migrate insides
+or restructure the existing layout?
+
+Need to identify:
+
+Database  - to convert to new format
+
+src-code    to corresponde to existing functionality
+
+stages not yetdone:
+    frontend
+    deployment
+
+copy keys, configs and ignore
+
+replace routes skeleton
+
+replace db and connection
+
+replace functionality
+
+-- Did you make initial syntax-limiting choices ? mjs, cjs or js? require och import..
+ export default router or module.exports (not for mjs)
+
+translate docs.mjs into corresponding functionality but for mongo db (databaseOperations.js)
+
+STEP ONE - setup express
+.ejs vs .js files, require() or import, no modules in .ejs
+testing routes
+setup routes and middle-ware
+edited pakcage.json
+
+STEP TWO
+
+Analayze database commands
+Analayze data in database, structure
+
+Replace route structure with correct format.
+Copy db functionality to mongo db in databaseOperations.js
+
+Implemented databaseOperations in refactoring structure
+Tested db collection refactoring
+
+YOU ARE HERE: Continue db migration, analyze data to migrate, can automate?
+    But database holds no docs? Minimal library
+    doc.title, doc.contents
+
+    (get all from sql)
+    (feed into mongo schema)
+    
+    CREATE TABLE documents (
+        title TEXT,
+        content TEXT,
+        created_at DATE DEFAULT (datetime('now','localtime'))
+    );
+
+Steg för steg genom att skapa kopior och döa till -sql -mon för att testa mig fram.
+Kopierade databasoperationerna som appen kräver.
+Skapa motsvarande databas och datapost struktur men med mongosyntax
+Testade.
+
+Anslöt kluster och lyckas hämta alla på router route.
+ Använder databas main() som testanropare, ändart till tester()
+driftsatt databas i molnet
+
+// Frontend
+Skapade indexsida replika på index.js (router), övergav
+
+Created svlete ap template in frontened folder using terminal commands
+
+Different ways of using .es-views in svelte, convert to components or server side rendering. Server side rendering chosen initally, switched to converting into svelte-components instead bc of loss of interactivity/responsitivity using solution 1.
+- Template engine integartion disregarded for same reason.
+- Finally went with hybrid approach, keeping es-views but integrating svelte 
+
+Realizing rollup.config.mjs is for backend and .js is for frontend.
+
+Reorganized scripts in package.json in bewteen front end and "backend" (ssr-editor);
+
+created frontend svelte template
+built app in template
+added github actions flow to github actions.
+
+Driftsätt front-end
+rollup app.mjs --dir frontend/public/build --format es ???
+
+expressserver running from backend
+vite running from frontend (hybrid)
+
+Now mergin es views with svelte by adapting app.mjs
+rollup svårt att installera
+
+created svelte template
+connected app.mjs to serve svelte router
+
+Replicated views in svelte
+called api routes in app.mjs with backend running (1337)
+
+built and npm run dev svelte app, documents found. 
+
+Npw need backed to server individual svelte routes for page rendering.
+
+// BEFORE the catch-all route
+app.get('/document/:id', (req, res) => {
+    res.sendFile(path.join(__dirname, '../dist/index.html'));
+});
+
+Created SvelteKit views and svelte router-points for frontend routes documents/ in backend
+
+updated app.mjs
+created appImport-div in expressviews (not used)
+updated vite from 5000 to 1337
+added static adapter for svelte in vite
+npm install @sveltejs/adapter-static
+isntalled adapter add-on npm update
+removed all rollup from frontend
+jsconfig ist för tsconfig i svelte structure skapade mycet strul, felaktiv svelteKit setup
+
+Clear cache: cd ssr-editor_frontend && rm -rf .svelte-kit/ && rm -rf node_modules/.vite/
+
+Completely transferred to SvelteKit, removed conflicting remnants from older solutions.
+
+import { ObjectId } from 'mongodb/bson'; versionskänsliga importmetoder
+
+error serach:
+
+{#each documents as doc}
+        <h3>
+            <a href="/documents/{doc._id}">{doc.title}</a>
+            <!-- Add this debugging: -->
+            <small>ID: {doc._id || 'UNDEFINED'}</small>
+            <small>Type: {typeof doc._id}</small>
+        </h3>
+    {/each}
+
+    Removed routing from express backend
+    Route order and catch-alls interception
+
+    // Github actions deployment
+
+    - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+          cache: 'npm'
+
+    Needed for svelteKit build
+
+    Changed from public to build (Svelte codex)
+    Update base: path in svelte.config base: '/ssr-editor_frontend',
+    Had to create deploy.yml in github (ignored folder for push)
+    Update node version (needed for svelte and vite)
+    Force added all to git and pushed full repo (frontend) to refactoring (no tag) in frontend repo
+    enabled github pages and set permissions
+
+    Env sensibility
+    a hundred different fixes tried, probably mashed up, needed lots of cleaning, gave bette runderstanding of package.json and config files. Sensitivity to from which patform (WSL) with which setup using what framework with what level of staticism/dynamics? Patch/adapter on adapter, vite -> for svelteKit, gh for svelteKit. The great thief was svelteKit, when you embark on the svelteKit journey you MAY NOT SWAY! Careful not to mix solutions or forget to undo changes from trying things. I got so lost in / and relative or static refs trying to work it out. Also MIME-errors handled by adding gh-site to list in azure portal CORS-flap
+
+PICKUP
+
+REMOVED ALL NPM INIT STRUCTURES IN INDIVIDUAL FOLDERS (NPM INIT RUN IN SUBFOLDERS)
+ADDED TESTSUITE

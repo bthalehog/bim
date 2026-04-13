@@ -1,0 +1,49 @@
+<header class="header">
+        <lager-title name="Alex"></lager-title>
+    </header>
+
+    <main class="main">
+        <product-list></product-list>
+
+        <a href="#" class="button">anchor</a><br><br>
+        
+        <button class="button">button</button><br><br>
+        
+        <input type="submit" value="input[type=submit]" class="button"><br><br>
+    </main>
+
+
+When an element is valid, the following things are true:
+
+    The element matches the :valid CSS pseudo-class, which lets you apply a specific style to valid elements. The control will also match :user-valid if the user has interacted with the control, and may match other UI pseudo-classes, such as :in-range, depending on the input type and attributes.
+    If the user tries to send the data, the browser will submit the form, provided there is nothing else stopping it from doing so (e.g., JavaScript).
+
+When an element is invalid, the following things are true:
+
+    The element matches the :invalid CSS pseudo-class. If the user has interacted with the control, it also matches the :user-invalid CSS pseudo-class. Other UI pseudo-classes may also match, such as :out-of-range, depending on the error. These let you apply a specific style to invalid elements.
+    If the user tries to send the data, the browser will block the form submission and display an error message. The error message will differ depending on the type of error. The Constraint Validation API is described below.
+
+
+<form>
+  <label for="choose">Would you prefer a banana or cherry? (required)</label>
+  <input id="choose" name="i-like" required />
+  <button>Submit</button>
+</form>
+
+label for ansluter till input id
+
+
+Validating against a regular expression
+
+Another useful validation feature is the pattern attribute, which expects a Regular Expression as its value. A regular expression (regexp) is a pattern that can be used to match character combinations in text strings, so regexps are ideal for form validation and serve a variety of other uses in JavaScript.
+
+Regexps are quite complex, and we don't intend to teach you them exhaustively in this article. Below are some examples to give you a basic idea of how they work.
+
+    a — Matches one character that is a (not b, not aa, and so on).
+    abc — Matches a, followed by b, followed by c.
+    ab?c — Matches a, optionally followed by a single b, followed by c. (ac or abc)
+    ab*c — Matches a, optionally followed by any number of bs, followed by c. (ac, abc, abbbbbc, and so on).
+    a|b — Matches one character that is a or b.
+    abc|xyz — Matches exactly abc or exactly xyz (but not abcxyz or a or y, and so on).
+
+    -- FROM INDEX

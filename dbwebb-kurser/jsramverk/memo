@@ -1,0 +1,80 @@
+==================
+JSRAMVERK
+==================
+
+-----
+GIT
+-----
+
+git branch                      See branches
+git checkout -b specification   Checkout new branch (spec)
+
+
+-------
+Node
+-------
+
+npm audit                               Security check of all installed npm-modules
+npm audit fix                           Scan for vulnerabilities and auto-install fixes
+--force
+--audit-level=(critical)                 low, moderate, high, critical
+npm audit --json                         Get report as JSON
+npm init                                initialize in directory
+npm install express cors morgan --save  Cross origin sharing och loggning av händelser.
+npm install -g nodemon                  Install auto-update for changes on running server
+npm start                               Sscripted command (json-package) to run app.js
+
+------
+SQLite3
+------
+
+sqlite3 db/docs.sqlite < db/migrate.sql                 Setup sql databse from migrate.sql
+sqlite3 db/docs.sqlite ".schema documents"              See schematics
+sqlite3 db/docs.sqlite ".tables"                        Check validity of database
+sqlite3 db/docs.sqlite "INSERT INTO documents (title, content) VALUES ('TestDok1', 'Detta är innehållet i mitt första testdokument');"
+
+---------
+MongoDB
+---------
+
+sudo systemctl start mongod     start database
+sudo systemctl status mongod    show database status
+sudo systemctl enable mongod    ensure reboot on restart
+sudo systemctl stop mongod      stop database
+sudo systemctl restart mongod   restart database
+
+mongosh                         start mongodb client (connects to mongod instance)
+help                            show help
+use mumin                       create database mumin
+show collections                show contents
+
+db.                                                         commands on database
+db.crowd.insertOne({})                                      Add to database (name: "Namnet")
+db.crowd.find()                                             Search db
+db.crowd.updateMany({}, {$set: { bor: "Mumindalen" }})      Update several posts
+
+---------
+Mongo Atlas
+---------
+mongodb+srv://alhf24:vQ98h89a@myatlas.shn12a1.mongodb.net/?retryWrites=true&w=majority&appName=MyAtlas
+
+admin: alhf24
+pass: 8***** (sudo)
+
+---------
+MISC
+---------
+
+TO DO:
+
+kmom01-02: Specification
+    POST AND PUT for document
+    Added rowid as id in getOne to macth getAll-data
+    Changed /update/:id to redirect to /:id
+    Moved order of routes (specific, generic)
+    Removed /update -route
+
+kmom03-04: Refactoring
+    Implement excercise changes on actual ssr-editor
+    Deploy
+    
